@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Oclusión Dental</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F5F0E8;
+    --cream: #EDE6D6;
+    --tooth: #FFFDF5;
+    --dark: #1C1410;
+    --brown: #3D2B1F;
+    --amber: #C8871A;
+    --gold: #E8A830;
+    --coral: #D95F3B;
+    --sage: #5A8A6A;
+    --blue: #3A6B9E;
+    --muted: #8A7A6A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ivory);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--brown);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '🦷';
+    font-size: 8rem;
+    position: absolute;
+    right: -1rem;
+    top: -1rem;
+    opacity: 0.06;
+    transform: rotate(-15deg);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--gold);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  header p {
+    color: var(--cream);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-weight: 300;
+    opacity: 0.8;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: var(--dark);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 1rem 0.8rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* CONTENT */
+  .content { display: none; padding: 1.5rem 1.2rem 3rem; max-width: 700px; margin: 0 auto; }
+  .content.active { display: block; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    margin-bottom: 0.3rem;
+  }
+  .section-subtitle {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.2rem 1.3rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--amber);
+    box-shadow: 0 2px 12px rgba(28,20,16,0.06);
+  }
+  .card.blue { border-left-color: var(--blue); }
+  .card.sage { border-left-color: var(--sage); }
+  .card.coral { border-left-color: var(--coral); }
+  .card.gold { border-left-color: var(--gold); }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-title .badge {
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-roman { background: #FFF3E0; color: #C8871A; }
+  .badge-mm { background: #E8F4FD; color: #3A6B9E; }
+  .badge-tip { background: #E8F5E9; color: #5A8A6A; }
+  .badge-warn { background: #FFEBE6; color: #D95F3B; }
+
+  .card p, .card li { font-size: 0.88rem; line-height: 1.65; color: #3a3028; }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: linear-gradient(135deg, #FFF8EC 0%, #FFF3E0 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+  .highlight strong { color: var(--amber); font-size: 0.9rem; }
+  .highlight p { font-size: 0.87rem; margin-top: 0.4rem; }
+
+  /* CLASE ANGLE VISUAL */
+  .angle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+  .angle-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .angle-card:hover { border-color: var(--gold); }
+  .angle-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .num.c1 { color: var(--sage); }
+  .num.c2 { color: var(--blue); }
+  .num.c2d { color: #7B68EE; }
+  .num.c3 { color: var(--coral); }
+  .angle-card .label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-top: 0.2rem; }
+  .angle-card .desc { font-size: 0.8rem; margin-top: 0.5rem; line-height: 1.5; color: var(--dark); }
+
+  /* MEDIDAS VISUALES */
+  .medida-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: white;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.7rem;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .medida-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    min-width: 55px;
+    text-align: center;
+    color: var(--blue);
+  }
+  .medida-text { font-size: 0.85rem; line-height: 1.5; }
+  .medida-tag {
+    margin-left: auto;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .tag-normal { background: #E8F5E9; color: var(--sage); }
+  .tag-alt { background: #FFEBE6; color: var(--coral); }
+
+  /* COMPARACIÓN TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.83rem;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .compare-table th {
+    background: var(--brown);
+    color: var(--gold);
+    padding: 0.7rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .compare-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--cream);
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:nth-child(even) td { background: #FAFAF7; }
+
+  /* QUIZ */
+  .quiz-section { margin-top: 0.5rem; }
+  .quiz-q {
+    background: white;
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .quiz-q .q-text {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.45rem; }
+  .quiz-opt {
+    background: var(--cream);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.83rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover { background: #EDE0C8; border-color: var(--amber); }
+  .quiz-opt.correct { background: #E8F5E9; border-color: var(--sage); color: var(--sage); font-weight: 600; }
+  .quiz-opt.wrong { background: #FFEBE6; border-color: var(--coral); color: var(--coral); }
+  .quiz-feedback {
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    display: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+  }
+  .feedback-ok { background: #E8F5E9; color: var(--sage); display: block; }
+  .feedback-no { background: #FFEBE6; color: var(--coral); display: block; }
+
+  /* SCORE */
+  .quiz-score {
+    text-align: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+    display: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .quiz-score .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--amber);
+  }
+  .quiz-score p { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+  /* MNEMOTECNIA */
+  .mnemo {
+    background: linear-gradient(135deg, #1C1410, #3D2B1F);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin: 0.8rem 0;
+    color: var(--cream);
+  }
+  .mnemo-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 0.5rem; }
+  .mnemo-text { font-size: 1rem; font-weight: 600; line-height: 1.6; }
+  .mnemo-text span { color: var(--gold); font-family: 'Playfair Display', serif; }
+
+  /* RESUMEN RÁPIDO */
+  .resumen-pill {
+    display: inline-block;
+    background: var(--brown);
+    color: var(--gold);
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 0.3rem 0.2rem;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 3px;
+    background: var(--cream);
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), var(--gold));
+    border-radius: 2px;
+  }
+
+  /* SCROLL TO TOP */
+  .scroll-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+    margin-top: 2rem;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Oclusión Dental<br><span style="font-size:0.55em;color:var(--cream);font-weight:300;">Guía de Estudio Rápido</span></h1>
+  <p>Clasificación de Angle · Overjet · Overbite</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('angle')">🦷 Clasificación<br>de Angle</button>
+  <button class="tab-btn" onclick="showTab('overjet')">↔️ Overjet</button>
+  <button class="tab-btn" onclick="showTab('overbite')">↕️ Overbite</button>
+  <button class="tab-btn" onclick="showTab('comparacion')">📊 Comparación</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🧠 Quiz</button>
+</nav>
+
+<!-- =================== ANGLE =================== -->
+<div id="tab-angle" class="content active">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <p class="section-title">Clasificación de Angle</p>
+  <p class="section-subtitle">Basada en la relación del primer molar permanente (1890 – Edward H. Angle)</p>
+
+  <div class="highlight">
+    <strong>🔑 Punto clave</strong>
+    <p>Toda la clasificación se basa en la <strong>cúspide mesiovestibular del primer molar superior</strong> y su relación con el <strong>surco vestibular del primer molar inferior</strong>.</p>
+  </div>
+
+  <div class="angle-grid">
+    <div class="angle-card">
+      <div class="num c1">I</div>
+      <div class="label">Clase I — Neutroclusión</div>
+      <div class="desc">La cúspide MV del 1er molar superior ocluye en el <strong>surco vestibular</strong> del 1er molar inferior. Relación molar <em>normal</em>.</div>
+    </div>
+    <div class="angle-card">
+      <div class="num c2">II</div>
+      <div class="label">Clase II — Distoclusión</div>
+      <div class="desc">El molar inferior está <strong>distalizado</strong> (hacia atrás). La cúspide MV superior ocluye <em>mesial</em> al surco inferior.</div>
+    </div>
+    <div class="angle-card" style="grid-column: span 2;">
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <div>
+          <div class="num c2d" style="font-size:1.4rem;">II/1</div>
+          <div class="label">División 1</div>
+          <div class="desc">Incisivos superiores <strong>protruidos</strong> (labioversión). Overjet aumentado.</div>
+        </div>
+        <div style="width:1px;background:var(--cream);align-self:stretch;"></div>
+        <div>
+          <div class="num c2d" style="font-size:1.4rem;">II/2</div>
+          <div class="label">División 2</div>
+          <div class="desc">Incisivos superiores <strong>retroinclinados</strong> (linguoversión). Overbite profundo.</div>
+        </div>
+      </div>
+    </div>
+    <div class="angle-card" style="grid-column: span 2;">
+      <div class="num c3">III</div>
+      <div class="label">Clase III — Mesioclusión</div>
+      <div class="desc">El molar inferior está <strong>mesializado</strong> (hacia adelante). La cúspide MV superior ocluye <em>distal</em> al surco inferior. Puede haber mordida cruzada anterior.</div>
+    </div>
+  </div>
+
+  <div class="card sage" style="margin-top:0.5rem;">
+    <div class="card-title">🧠 Mnemotecnia para memorizar <span class="badge badge-tip">TRUCO</span></div>
+    <div class="mnemo">
+      <div class="mnemo-title">Recuerda así:</div>
+      <div class="mnemo-text">
+        Clase <span>I</span> = relación <span>I</span>deal<br>
+        Clase <span>II</span> = inferior va para <span>atrás</span> (dis<span>II</span>o)<br>
+        Clase <span>III</span> = inferior va al <span>frente</span> (progna<span>III</span>smo)
+      </div>
+    </div>
+  </div>
+
+  <div class="card coral">
+    <div class="card-title">⚠️ Limitaciones de la clasificación <span class="badge badge-warn">EXAMEN</span></div>
+    <ul>
+      <li>Solo describe relación <strong>sagital</strong> de molares, no toda la oclusión</li>
+      <li>No considera relaciones verticales ni transversales</li>
+      <li>No aplica si falta el 1er molar permanente</li>
+      <li>Puede haber Clase I molar con maloclusión anterior</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== OVERJET =================== -->
+<div id="tab-overjet" class="content">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <p class="section-title">Overjet</p>
+  <p class="section-subtitle">Resalte horizontal · Distancia horizontal entre incisivos</p>
+
+  <div class="highlight">
+    <strong>📏 Definición exacta</strong>
+    <p>Distancia <strong>horizontal</strong> medida desde la cara vestibular del incisivo inferior hasta el borde incisal del incisivo superior, con los dientes en oclusión.</p>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:var(--sage);">1–3<span style="font-size:0.7rem">mm</span></div>
+    <div class="medida-text"><strong>Normal / Ideal</strong><br>Relación horizontal correcta entre incisivos superiores e inferiores.</div>
+    <div class="medida-tag tag-normal">NORMAL</div>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:var(--coral);">&gt;3<span style="font-size:0.7rem">mm</span></div>
+    <div class="medida-text"><strong>Overjet aumentado</strong><br>Incisivos superiores muy protruidos. Asociado a <em>Clase II div. 1</em>. Puede ser dental o esquelético.</div>
+    <div class="medida-tag tag-alt">AUMENTADO</div>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:var(--blue);">0<span style="font-size:0.7rem">mm</span></div>
+    <div class="medida-text"><strong>Borde a borde</strong><br>Incisivos contactan en sus bordes. Sin resalte. Puede ser funcional o patológico.</div>
+    <div class="medida-tag" style="background:#E8F4FD;color:var(--blue);">BORDE A BORDE</div>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:#9C27B0;">(-)<span style="font-size:0.7rem"></span></div>
+    <div class="medida-text"><strong>Overjet negativo</strong><br>Incisivos inferiores por <em>delante</em> de los superiores. Mordida cruzada anterior. Asociado a <em>Clase III</em>.</div>
+    <div class="medida-tag" style="background:#F3E5F5;color:#9C27B0;">NEGATIVO</div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">📐 ¿Cómo se mide? <span class="badge badge-mm">TÉCNICA</span></div>
+    <ul>
+      <li>Se mide en <strong>oclusión máxima</strong> (máxima intercuspidación)</li>
+      <li>Se usa la <strong>sonda periodontal</strong> o regla milimetrada</li>
+      <li>Se mide en el incisivo central más protruido</li>
+      <li>Dirección: <strong>horizontal</strong> (paralelo al plano oclusal)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔗 Relación con Clases de Angle</div>
+    <ul>
+      <li><strong>Clase I:</strong> Overjet normal (1–3 mm)</li>
+      <li><strong>Clase II div. 1:</strong> Overjet <em>aumentado</em></li>
+      <li><strong>Clase II div. 2:</strong> Overjet <em>normal o disminuido</em> (incisivos retroinclinados)</li>
+      <li><strong>Clase III:</strong> Overjet <em>negativo</em> o cero</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== OVERBITE =================== -->
+<div id="tab-overbite" class="content">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <p class="section-title">Overbite</p>
+  <p class="section-subtitle">Sobremordida vertical · Solapamiento vertical entre incisivos</p>
+
+  <div class="highlight">
+    <strong>📏 Definición exacta</strong>
+    <p>Distancia <strong>vertical</strong> que los incisivos superiores <em>cubren</em> a los inferiores cuando los dientes están en oclusión. Se mide en milímetros o como porcentaje de la corona del incisivo inferior.</p>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:var(--sage);">2–3<span style="font-size:0.7rem">mm</span></div>
+    <div class="medida-text"><strong>Normal / Ideal</strong><br>Aprox. el <strong>25–30%</strong> de la corona inferior queda cubierta. Función y estética adecuadas.</div>
+    <div class="medida-tag tag-normal">NORMAL</div>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:var(--coral);">&gt;3<span style="font-size:0.7rem">mm</span></div>
+    <div class="medida-text"><strong>Overbite profundo (Deep bite)</strong><br>Los incisivos inferiores tocan el paladar o encía palatina. Asociado a <em>Clase II div. 2</em>. Desgaste acelerado.</div>
+    <div class="medida-tag tag-alt">PROFUNDO</div>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:var(--blue);">0<span style="font-size:0.7rem">mm</span></div>
+    <div class="medida-text"><strong>Borde a borde</strong><br>No hay superposición vertical. Contacto sólo en el plano oclusal.</div>
+    <div class="medida-tag" style="background:#E8F4FD;color:var(--blue);">BORDE A BORDE</div>
+  </div>
+
+  <div class="medida-row">
+    <div class="medida-num" style="color:#E53935;">(-)<span style="font-size:0.7rem"></span></div>
+    <div class="medida-text"><strong>Mordida abierta anterior (Open bite)</strong><br>No hay contacto entre incisivos con molares en oclusión. Espacio vertical negativo.</div>
+    <div class="medida-tag" style="background:#FFEBEE;color:#E53935;">MORDIDA ABIERTA</div>
+  </div>
+
+  <div class="card coral">
+    <div class="card-title">⚠️ Consecuencias del Overbite profundo <span class="badge badge-warn">CLÍNICA</span></div>
+    <ul>
+      <li>Trauma en la mucosa palatina por los incisivos inferiores</li>
+      <li>Desgaste oclusal acelerado</li>
+      <li>Problemas en la ATM (articulación temporomandibular)</li>
+      <li>Dimensión vertical reducida</li>
+      <li>Asociado a musculatura masticatoria hipertónica</li>
+    </ul>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title">📐 ¿Cómo se mide? <span class="badge badge-mm">TÉCNICA</span></div>
+    <ul>
+      <li>Con los dientes en <strong>máxima intercuspidación</strong></li>
+      <li>Se marca el borde del incisivo superior <em>sobre</em> la cara vestibular del inferior</li>
+      <li>Se separan los dientes y se mide la distancia entre borde incisal inferior y la marca</li>
+      <li>También se puede expresar en <strong>%</strong> de la corona visible del incisivo inferior</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== COMPARACIÓN =================== -->
+<div id="tab-comparacion" class="content">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <p class="section-title">Comparación Rápida</p>
+  <p class="section-subtitle">Todo junto para que no se te confunda nada</p>
+
+  <table class="compare-table">
+    <tr>
+      <th>Parámetro</th>
+      <th>Overjet</th>
+      <th>Overbite</th>
+    </tr>
+    <tr>
+      <td><strong>Plano</strong></td>
+      <td>Horizontal ↔</td>
+      <td>Vertical ↕</td>
+    </tr>
+    <tr>
+      <td><strong>Otro nombre</strong></td>
+      <td>Resalte / Resalte horizontal</td>
+      <td>Sobremordida / Entrecruzamiento</td>
+    </tr>
+    <tr>
+      <td><strong>Valor normal</strong></td>
+      <td>1–3 mm</td>
+      <td>2–3 mm (25–30%)</td>
+    </tr>
+    <tr>
+      <td><strong>Aumentado se llama</strong></td>
+      <td>Overjet aumentado</td>
+      <td>Deep bite / Mordida profunda</td>
+    </tr>
+    <tr>
+      <td><strong>Negativo se llama</strong></td>
+      <td>Mordida cruzada anterior</td>
+      <td>Open bite / Mordida abierta</td>
+    </tr>
+    <tr>
+      <td><strong>Clase II asociada</strong></td>
+      <td>Clase II div. 1 (aumentado)</td>
+      <td>Clase II div. 2 (profundo)</td>
+    </tr>
+  </table>
+
+  <p style="font-family:'Playfair Display',serif;font-size:1.1rem;margin:1.2rem 0 0.6rem;color:var(--brown);">Resumen de Clases de Angle</p>
+
+  <table class="compare-table">
+    <tr>
+      <th>Clase</th>
+      <th>Relación molar</th>
+      <th>Overjet</th>
+      <th>Overbite</th>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--sage)">Clase I</strong></td>
+      <td>Normal (neutroclusión)</td>
+      <td>Normal 1–3mm</td>
+      <td>Normal 2–3mm</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#7B68EE">Clase II/1</strong></td>
+      <td>Inferior distalizado</td>
+      <td>Aumentado &gt;3mm</td>
+      <td>Variable</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#7B68EE">Clase II/2</strong></td>
+      <td>Inferior distalizado</td>
+      <td>Normal o disminuido</td>
+      <td>Profundo</td>
+    </tr>
+    <tr>
+      <td><strong style="color:var(--coral)">Clase III</strong></td>
+      <td>Inferior mesializado</td>
+      <td>Negativo</td>
+      <td>Variable</td>
+    </tr>
+  </table>
+
+  <div class="card sage" style="margin-top:1rem;">
+    <div class="card-title">✅ Palabras clave para el examen</div>
+    <div style="margin-top:0.5rem;">
+      <span class="resumen-pill">Neutroclusión = Clase I</span>
+      <span class="resumen-pill">Distoclusión = Clase II</span>
+      <span class="resumen-pill">Mesioclusión = Clase III</span>
+      <span class="resumen-pill">Resalte = Overjet</span>
+      <span class="resumen-pill">Sobremordida = Overbite</span>
+      <span class="resumen-pill">Deep bite = Overbite profundo</span>
+      <span class="resumen-pill">Open bite = Mordida abierta</span>
+      <span class="resumen-pill">Cúspide MV = Referencia Angle</span>
+    </div>
+  </div>
+</div>
+
+<!-- =================== QUIZ =================== -->
+<div id="tab-quiz" class="content">
+  <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  <p class="section-title">Quiz de Repaso</p>
+  <p class="section-subtitle">Pon a prueba lo que aprendiste — 7 preguntas</p>
+
+  <div class="quiz-section" id="quizContainer">
+
+    <div class="quiz-q" data-correct="b">
+      <div class="q-text">1. ¿En qué plano se mide el overjet?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">Vertical</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">Horizontal</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">Transversal</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">Sagital y vertical a la vez</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-correct="c">
+      <div class="q-text">2. ¿Cuál es el valor normal de overbite?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">0–1 mm</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">4–5 mm</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">2–3 mm</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">5–6 mm</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-correct="b">
+      <div class="q-text">3. En Clase III de Angle, ¿el molar inferior está…?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">En relación normal</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">Mesializado (hacia adelante)</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">Distalizado (hacia atrás)</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">En el mismo plano que el superior</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-correct="a">
+      <div class="q-text">4. La Clase II div. 2 se caracteriza por incisivos superiores…</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">Retroinclinados (linguoversión) y overbite profundo</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">Protruidos y overjet aumentado</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">En mordida cruzada anterior</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">En posición normal con relación molar ideal</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-correct="d">
+      <div class="q-text">5. ¿Qué estructura usa Angle como referencia principal para su clasificación?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">La cúspide del canino superior</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">El borde incisal del incisivo central</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">El segundo premolar inferior</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">La cúspide mesiovestibular del 1er molar superior</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-correct="c">
+      <div class="q-text">6. Un overjet negativo indica…</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">Clase II con incisivos retroinclinados</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">Overbite profundo bilateral</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">Los incisivos inferiores están por delante de los superiores (mordida cruzada anterior)</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">Ausencia de contacto incisal vertical</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-q" data-correct="b">
+      <div class="q-text">7. ¿Cómo se denomina la Clase I de Angle con otro término técnico?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-val="a" onclick="answer(this)">Distoclusión</button>
+        <button class="quiz-opt" data-val="b" onclick="answer(this)">Neutroclusión</button>
+        <button class="quiz-opt" data-val="c" onclick="answer(this)">Mesioclusión</button>
+        <button class="quiz-opt" data-val="d" onclick="answer(this)">Ortoclusión prognatiana</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+  </div>
+
+  <div class="quiz-score" id="quizScore">
+    <div class="score-num" id="scoreNum">0/7</div>
+    <p id="scoreMsg">Repasa las secciones marcadas en rojo.</p>
+    <button onclick="resetQuiz()" style="margin-top:0.8rem;background:var(--brown);color:var(--gold);border:none;border-radius:20px;padding:0.5rem 1.3rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.82rem;cursor:pointer;">Repetir quiz</button>
+  </div>
+</div>
+
+<p class="scroll-hint">↑ Desliza entre pestañas para repasar cada tema</p>
+
+<script>
+// TABS
+function showTab(id) {
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// QUIZ
+const feedbacks = {
+  b: "✅ ¡Correcto! El overjet se mide en el plano horizontal.",
+  c: "✅ ¡Correcto! El valor normal de overbite es 2–3 mm.",
+  b3: "✅ ¡Correcto! En Clase III el molar inferior está mesializado.",
+  a4: "✅ ¡Correcto! Clase II div. 2 = incisivos retroinclinados + overbite profundo.",
+  d5: "✅ ¡Correcto! La cúspide MV del 1er molar superior es la referencia.",
+  c6: "✅ ¡Correcto! Overjet negativo = mordida cruzada anterior.",
+  b7: "✅ ¡Correcto! Clase I = Neutroclusión.",
+};
+
+const wrongMsg = "❌ Incorrecto. La respuesta correcta está resaltada.";
+
+let answered = 0;
+let correct = 0;
+const total = 7;
+
+function answer(btn) {
+  const questionDiv = btn.closest('.quiz-q');
+  if (questionDiv.dataset.done) return;
+  questionDiv.dataset.done = "1";
+
+  const correctVal = questionDiv.dataset.correct;
+  const selected = btn.dataset.val;
+  const feedback = questionDiv.querySelector('.quiz-feedback');
+
+  // Mark all options
+  questionDiv.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.disabled = true;
+    if (opt.dataset.val === correctVal) opt.classList.add('correct');
+  });
+
+  if (selected === correctVal) {
+    btn.classList.add('correct');
+    feedback.textContent = "✅ ¡Correcto!";
+    feedback.className = 'quiz-feedback feedback-ok';
+    correct++;
+  } else {
+    btn.classList.add('wrong');
+    feedback.textContent = wrongMsg;
+    feedback.className = 'quiz-feedback feedback-no';
+  }
+
+  answered++;
+  if (answered === total) showScore();
+}
+
+function showScore() {
+  const scoreDiv = document.getElementById('quizScore');
+  const scoreNum = document.getElementById('scoreNum');
+  const scoreMsg = document.getElementById('scoreMsg');
+  scoreNum.textContent = correct + '/' + total;
+  if (correct === total) scoreMsg.textContent = "🏆 ¡Perfecto! Dominas los tres temas.";
+  else if (correct >= 5) scoreMsg.textContent = "👏 Muy bien. Repasa los errores una vez más.";
+  else scoreMsg.textContent = "📖 Repasa las pestañas de teoría y vuelve a intentarlo.";
+  scoreDiv.style.display = 'block';
+}
+
+function resetQuiz() {
+  answered = 0; correct = 0;
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    delete q.dataset.done;
+    q.querySelectorAll('.quiz-opt').forEach(o => {
+      o.disabled = false;
+      o.classList.remove('correct','wrong');
+    });
+    q.querySelector('.quiz-feedback').className = 'quiz-feedback';
+    q.querySelector('.quiz-feedback').textContent = '';
+  });
+  document.getElementById('quizScore').style.display = 'none';
+}
+</script>
+</body>
+</html>
